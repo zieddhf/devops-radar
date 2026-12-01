@@ -115,6 +115,9 @@ python3 scripts/generate.py --force            # regenerate an existing edition
 python3 scripts/generate.py --model opencode/hy4-flash-free
 ```
 
+If a valid edition already exists for the requested date, the run keeps it and
+skips collection, Tavily gap-fill and model calls. Use `--force` to replace it.
+
 ### Manual editorial path
 
 ```sh
