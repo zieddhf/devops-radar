@@ -322,28 +322,9 @@ def main() -> int:
     digest_path = DIGESTS / f"{edition_date.isoformat()}.md"
 
     try:
-        if not args.skip_collect:
-            run_step(
-                "collect candidates",
-                [sys.executable, str(SCRIPTS / "collect.py"), "--date", edition_date.isoformat()],
-                timeout=600,
-            )
-        else:
-            log("→ collect skipped")
-
-        if not args.skip_tavily:
-            try:
-                run_step(
-                    "Tavily gap fill",
-                    [sys.executable, str(SCRIPTS / "tavily_gap.py"), "--date", edition_date.isoformat()],
-                    timeout=300,
-                    check=False,
-                )
-            except RuntimeError as exc:
-                log(f"Tavily step skipped: {exc}")
-        else:
-            log("→ Tavily skipped")
-
+        # Check for an existing valid edition before collecting or spending
+        # Tavily credits. Reruns for a date that is already published should be
+        # free and side-effect free.
         if digest_path.exists() and not args.force:
             # Validate the existing edition on its own terms: the candidate pool
             # is rebuilt every run, so provenance IDs from an earlier run are not
@@ -361,9 +342,35 @@ def main() -> int:
                 report["model"] = "existing"
             else:
                 log("Existing edition is invalid; regenerating")
-                archive_failed(digest_path, "invalid-existing")
-        elif digest_path.exists() and args.force:
-            archive_failed(digest_path, "forced-replace")
+
+        if report["mode"] is None:
+            if not args.skip_collect:
+                run_step(
+                    "collect candidates",
+                    [sys.executable, str(SCRIPTS / "collect.py"), "--date", edition_date.isoformat()],
+                    timeout=600,
+                )
+            else:
+                log("→ collect skipped")
+
+            if not args.skip_tavily:
+                try:
+                    run_step(
+                        "Tavily gap fill",
+                        [sys.executable, str(SCRIPTS / "tavily_gap.py"), "--date", edition_date.isoformat()],
+                        timeout=300,
+                        check=False,
+                    )
+                except RuntimeError as exc:
+                    log(f"Tavily step skipped: {exc}")
+            else:
+                log("→ Tavily skipped")
+
+            if digest_path.exists():
+                archive_failed(
+                    digest_path,
+                    "forced-replace" if args.force else "invalid-existing",
+                )
 
         if report["mode"] is None:
             prompt = build_prompt(edition_date)
