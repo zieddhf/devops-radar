@@ -31,13 +31,13 @@ jobs:
     timeout-minutes: 70
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Full history keeps the rebase in the commit step reliable.
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -101,13 +101,15 @@ jobs:
           exit 1
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # v4+ drops dotfiles by default; .nojekyll must stay in the artifact.
+          include-hidden-files: true
 
       - name: Upload diagnostics on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: devops-radar-diagnostics
           path: |
@@ -161,4 +163,4 @@ jobs:
       - name: Deploy to GitHub Pages
         if: steps.pages.outputs.available == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
