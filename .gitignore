@@ -1,0 +1,24 @@
+# Generated site output
+_site/
+_site.tmp/
+
+# Working data, logs and failed drafts
+work/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local secrets and tooling
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Legacy generated HTML in the source tree
+digests/*.html
+templates/*.html

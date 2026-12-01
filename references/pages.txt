@@ -1,0 +1,6 @@
+# DevOps Radar — page watches
+# Sources without a usable per-item feed. The collector handles these directly.
+# Format: name | url | type | hint
+
+Nginx CHANGES | https://nginx.org/en/CHANGES | release | platform
+Oracle Security Alerts (MySQL risk matrix) | https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml | security | act

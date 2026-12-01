@@ -1,0 +1,4 @@
+feedparser>=6.0.11
+markdown>=3.7
+nh3>=0.2.17
+requests>=2.32

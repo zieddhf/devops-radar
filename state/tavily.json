@@ -1,0 +1,9 @@
+{
+  "month": "2026-12",
+  "limit": 1000,
+  "reserve": 60,
+  "max_daily": 32,
+  "used": 0,
+  "updated_at": null,
+  "history": []
+}

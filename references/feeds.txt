@@ -1,0 +1,92 @@
+# DevOps Radar — feed sources
+# Format: name | url | type | hint
+# type: official, release, security, cloud, analysis, newsletter, community, forum
+# hint: act, platform, ecosystem, watch, community
+# Lines starting with # are ignored.
+
+# --- Cloud native, containers, orchestration ---------------------------------
+Kubernetes Blog | https://kubernetes.io/feed.xml | official | platform
+Kubernetes Releases | https://github.com/kubernetes/kubernetes/releases.atom | release | platform
+CNCF Blog | https://www.cncf.io/feed/ | official | ecosystem
+Docker Blog | https://www.docker.com/blog/feed/ | official | platform
+Moby Releases | https://github.com/moby/moby/releases.atom | release | platform
+containerd Releases | https://github.com/containerd/containerd/releases.atom | release | platform
+Helm Releases | https://github.com/helm/helm/releases.atom | release | platform
+Argo CD Releases | https://github.com/argoproj/argo-cd/releases.atom | release | platform
+Cilium Releases | https://github.com/cilium/cilium/releases.atom | release | watch
+Crossplane Releases | https://github.com/crossplane/crossplane/releases.atom | release | watch
+Gateway API Releases | https://github.com/kubernetes-sigs/gateway-api/releases.atom | release | watch
+Karpenter Releases | https://github.com/kubernetes-sigs/karpenter/releases.atom | release | watch
+
+# --- Infrastructure as code and automation -----------------------------------
+HashiCorp Blog | https://www.hashicorp.com/blog/feed.xml | official | platform
+Terraform Releases | https://github.com/hashicorp/terraform/releases.atom | release | platform
+Vault Releases | https://github.com/hashicorp/vault/releases.atom | release | act
+OpenTofu Blog | https://opentofu.org/blog/rss.xml | official | platform
+OpenTofu Releases | https://github.com/opentofu/opentofu/releases.atom | release | platform
+Ansible Releases | https://github.com/ansible/ansible/releases.atom | release | platform
+
+# --- CI/CD and developer tooling ---------------------------------------------
+GitHub Changelog | https://github.blog/changelog/feed/ | official | platform
+GitHub Actions Changelog | https://github.blog/changelog/label/actions/feed/ | official | platform
+GitLab Releases | https://about.gitlab.com/atom.xml | official | platform
+GitLab Patch Releases | https://docs.gitlab.com/releases/patch-releases.xml | official | act
+
+# --- Observability -----------------------------------------------------------
+Prometheus Blog | https://prometheus.io/blog/feed.xml | official | platform
+Prometheus Releases | https://github.com/prometheus/prometheus/releases.atom | release | platform
+Grafana Blog | https://grafana.com/blog/index.xml | official | platform
+Grafana Releases | https://github.com/grafana/grafana/releases.atom | release | platform
+Loki Releases | https://github.com/grafana/loki/releases.atom | release | platform
+OpenTelemetry Blog | https://opentelemetry.io/blog/index.xml | official | platform
+OpenTelemetry Collector Releases | https://github.com/open-telemetry/opentelemetry-collector-releases/releases.atom | release | platform
+
+# --- Web, networking, edge ---------------------------------------------------
+Caddy Releases | https://github.com/caddyserver/caddy/releases.atom | release | platform
+Traefik Releases | https://github.com/traefik/traefik/releases.atom | release | platform
+Traefik Blog | https://traefik.io/rss.xml | official | platform
+Cloudflare Blog | https://blog.cloudflare.com/rss/ | official | platform
+
+# --- Cloud providers ---------------------------------------------------------
+AWS What's New | https://aws.amazon.com/about-aws/whats-new/recent/feed/ | cloud | ecosystem
+AWS Security Blog | https://aws.amazon.com/blogs/security/feed/ | security | act
+Azure Updates | https://www.microsoft.com/releasecommunications/api/v2/azure/rss | cloud | ecosystem
+Google Cloud Release Notes | https://cloud.google.com/feeds/gcp-release-notes.xml | cloud | ecosystem
+DigitalOcean Blog | https://www.digitalocean.com/blog/rss | official | ecosystem
+
+# --- Data stores and operating systems ----------------------------------------
+PostgreSQL News | https://www.postgresql.org/news.rss | official | platform
+Redis Releases | https://github.com/redis/redis/releases.atom | release | platform
+Supabase Blog | https://supabase.com/blog/rss.xml | official | platform
+Supabase Releases | https://github.com/supabase/supabase/releases.atom | release | platform
+Ubuntu Security Notices | https://ubuntu.com/security/notices/rss.xml | security | act
+Kernel Releases | https://www.kernel.org/feeds/kdist.xml | release | platform
+
+# --- Vulnerability and threat intelligence -----------------------------------
+BleepingComputer | https://www.bleepingcomputer.com/feed/ | security | act
+Snyk Blog | https://snyk.io/blog/feed/ | security | act
+Wiz Blog | https://www.wiz.io/blog/rss.xml | security | act
+Google Project Zero | https://googleprojectzero.blogspot.com/feeds/posts/default | security | act
+Google Security Blog | https://security.googleblog.com/feeds/posts/default | security | act
+The Register Security | https://www.theregister.com/security/headlines.atom | security | act
+The Hacker News | https://feeds.feedburner.com/TheHackersNews | security | act
+SecurityWeek | https://www.securityweek.com/feed/ | security | act
+Krebs on Security | https://krebsonsecurity.com/feed/ | security | act
+OpenSSF | https://openssf.org/feed/ | official | watch
+
+# --- Community and analysis (leads, not evidence) -----------------------------
+Hacker News Front Page | https://hnrss.org/frontpage | community | community
+Hacker News 100+ Points | https://hnrss.org/newest?points=100 | community | community
+Lobsters | https://lobste.rs/rss | community | community
+The New Stack | https://thenewstack.io/feed/ | analysis | ecosystem
+SRE Weekly | https://sreweekly.com/feed/ | newsletter | watch
+Platform Engineering | https://platformengineering.org/blog/rss.xml | official | watch
+Last Week in AWS | https://www.lastweekinaws.com/feed/ | newsletter | ecosystem
+
+# --- Forums (community pulse only) -------------------------------------------
+Kubernetes Discuss | https://discuss.kubernetes.io/latest.rss | forum | community
+HashiCorp Discuss | https://discuss.hashicorp.com/latest.rss | forum | community
+Grafana Community | https://community.grafana.com/latest.rss | forum | community
+Docker Forums | https://forums.docker.com/latest.rss | forum | community
+Traefik Community | https://community.traefik.io/latest.rss | forum | community
+Caddy Community | https://caddy.community/latest.rss | forum | community
