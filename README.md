@@ -133,8 +133,9 @@ in a `<!-- ref: Cxxx -->` comment and use a dated HTTPS primary source.
 
 ## Automation
 
-`.github/workflows/daily.yml` runs at **05:30 UTC** (06:30 Africa/Tunis) and can
-also be triggered manually with an optional date and a `force` flag.
+`.github/workflows/daily.yml` runs at **05:30 UTC** (early morning in
+Africa/Tunis) and can also be triggered manually with an optional date and a
+`force` flag.
 
 The workflow:
 
