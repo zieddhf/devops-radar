@@ -165,19 +165,27 @@ When the file is written, stop. Do not paste the digest into chat.
 """
 
 
-def validate_digest(path: Path) -> tuple[bool, dict]:
-    result = subprocess.run(
-        [
-            sys.executable,
-            str(SCRIPTS / "validate.py"),
-            str(path),
+def validate_digest(
+    path: Path, *, with_provenance: bool = True, launch: bool = False
+) -> tuple[bool, dict]:
+    command = [
+        sys.executable,
+        str(SCRIPTS / "validate.py"),
+        str(path),
+        "--strict-dates",
+        "--json",
+    ]
+    if with_provenance:
+        command += [
             "--candidates",
             str(WORK / "candidates.json"),
             "--stats",
             str(WORK / "collect-stats.json"),
-            "--strict-dates",
-            "--json",
-        ],
+        ]
+    if launch:
+        command.append("--launch")
+    result = subprocess.run(
+        command,
         cwd=ROOT,
         text=True,
         capture_output=True,
@@ -337,7 +345,16 @@ def main() -> int:
             log("→ Tavily skipped")
 
         if digest_path.exists() and not args.force:
-            ok, existing = validate_digest(digest_path)
+            # Validate the existing edition on its own terms: the candidate pool
+            # is rebuilt every run, so provenance IDs from an earlier run are not
+            # comparable. Launch editions are larger and use a 7-day window.
+            ok, existing = validate_digest(digest_path, with_provenance=False)
+            if not ok:
+                ok, existing = validate_digest(
+                    digest_path, with_provenance=False, launch=True
+                )
+                if ok:
+                    log("  existing edition matches launch rules")
             if ok:
                 log(f"Existing edition is valid; keeping {digest_path.relative_to(ROOT)}")
                 report["mode"] = "existing"
