@@ -3,8 +3,8 @@
   "limit": 1000,
   "reserve": 60,
   "max_daily": 32,
-  "used": 21,
-  "updated_at": "2026-12-12T20:57:48.159911+00:00",
+  "used": 23,
+  "updated_at": "2026-12-14T23:06:34.357074+00:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -114,6 +114,16 @@
         "CNCF open source infrastructure platform engineering SRE news this week"
       ],
       "added": 6
+    },
+    {
+      "date": "2026-12-15",
+      "queries": 2,
+      "credits": 2,
+      "queries_list": [
+        "CNCF open source infrastructure platform engineering SRE news this week",
+        "security patch release advisory this week infrastructure"
+      ],
+      "added": 10
     }
   ]
 }
