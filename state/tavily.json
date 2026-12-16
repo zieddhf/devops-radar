@@ -3,8 +3,8 @@
   "limit": 1000,
   "reserve": 60,
   "max_daily": 32,
-  "used": 23,
-  "updated_at": "2026-12-14T23:06:34.357074+00:00",
+  "used": 24,
+  "updated_at": "2026-12-16T01:27:24.806308+00:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -124,6 +124,15 @@
         "security patch release advisory this week infrastructure"
       ],
       "added": 10
+    },
+    {
+      "date": "2026-12-16",
+      "queries": 1,
+      "credits": 1,
+      "queries_list": [
+        "cloud provider outage postmortem this week"
+      ],
+      "added": 2
     }
   ]
 }
