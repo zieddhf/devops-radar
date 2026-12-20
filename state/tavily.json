@@ -3,8 +3,8 @@
   "limit": 1000,
   "reserve": 60,
   "max_daily": 32,
-  "used": 29,
-  "updated_at": "2026-12-19T10:55:40.688225+00:00",
+  "used": 31,
+  "updated_at": "2026-12-20T11:00:01.283802+00:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -162,6 +162,16 @@
         "CNCF open source infrastructure platform engineering SRE news this week"
       ],
       "added": 2
+    },
+    {
+      "date": "2026-12-20",
+      "queries": 2,
+      "credits": 2,
+      "queries_list": [
+        "AWS Azure Google Cloud outage deprecation end of support infrastructure announcement",
+        "CNCF open source infrastructure platform engineering SRE news this week"
+      ],
+      "added": 8
     }
   ]
 }
