@@ -3,8 +3,8 @@
   "limit": 1000,
   "reserve": 60,
   "max_daily": 32,
-  "used": 34,
-  "updated_at": "2026-12-21T13:24:43.405124+00:00",
+  "used": 36,
+  "updated_at": "2026-12-22T12:53:41.265785+00:00",
   "history": [
     {
       "date": "2026-12-01",
@@ -183,6 +183,16 @@
         "Kubernetes release notes this week"
       ],
       "added": 8
+    },
+    {
+      "date": "2026-12-22",
+      "queries": 2,
+      "credits": 2,
+      "queries_list": [
+        "CNCF open source infrastructure platform engineering SRE news this week",
+        "security patch release advisory this week infrastructure"
+      ],
+      "added": 3
     }
   ]
 }
